@@ -2,6 +2,9 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  line-height: 1;
+  font-family: "Open Sans", sans-serif;
+  color: var(--main-font-color);
 }
 
 .container {
@@ -9,6 +12,14 @@
   border-radius: 5px;
   max-width: 428px;
   padding: 16px;
+  margin: 10px;
+
+  height: 100vh;
+  background-color: var(--main-bg-color);
+  display: flex;
+  flex-direction: column;
+  /* padding: 24px 16px 16px; */
+  gap: 16px;
 }
 /***********************/
 .header-box {
@@ -55,7 +66,7 @@
   border: 1px solid #79747e;
   border-radius: 24px;
   overflow: hidden;
-  margin-bottom: 16px;
+  /* margin-bottom: 16px; */
 }
 .split-button__button {
   border: none;
@@ -92,17 +103,6 @@
 
 /********** checkbox *************/
 
-.todo-block {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px 8px 8px;
-  /* background-color: var(--main-accent-color); */
-  background-color: #f7f2fa;
-  border-radius: 16px;
-  min-height: 62px;
-}
-
 /* Чекбокс */
 .checkbox {
   position: relative;
@@ -138,6 +138,33 @@
   opacity: 1;
 }
 
+/********** todo-list *************/
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/********** todo-block *************/
+.todo-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 8px;
+  /* background-color: var(--main-accent-color); */
+  background-color: #f7f2fa;
+  border-radius: 16px;
+  min-height: 62px;
+}
+.todo-block span {
+  margin-left: auto;
+  cursor: pointer;
+}
+.todo-block:has(input[type="checkbox"]:checked) > .todo-block__data {
+  text-decoration: line-through;
+  color: rgba(29, 27, 30, 0.5) !important;
+}
+
 .todo-block__data {
   display: flex;
   flex-direction: column;
@@ -145,12 +172,18 @@
   font-size: 14px;
 }
 
-/* добавляем из JS */
-.todo-block.completed .todo-block__data {
-  text-decoration: line-through;
-  color: rgba(29, 27, 30, 0.5);
+.todo-block__date {
+  font-size: 14px;
+  color: inherit;
 }
+.todo-block__title {
+  font-size: 16px;
+  font-weight: 400;
+  color: inherit;
+}
+
 /********* НОВЫЙ ВВОД **************/
+
 .create-form {
   display: flex;
   flex-direction: column;
@@ -200,4 +233,27 @@
   background-color: #ffffff;
   border: 1px solid #6750a4;
 }
+/******** Кнопка edit ***************/
+.float-button {
+  position: fixed;
+
+  background-color: var(--second-accent-color);
+  box-shadow: 0px 4px 8px 3px rgba(0, 0, 0, 0.15),
+    0px 1px 3px 0px rgba(0, 0, 0, 0.3);
+  width: 56px;
+  height: 56px;
+  border: none;
+  outline: none;
+  right: 16px;
+  bottom: 16px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.float-button span {
+  color: #1f182a;
+  cursor: pointer;
+}
+
 /***********************/
